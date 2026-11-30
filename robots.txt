@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /leon-hotel-demo/admin.html
+Disallow: /leon-hotel-demo/clients.html
+Disallow: /leon-hotel-demo/diagnostic.html
+Disallow: /leon-hotel-demo/exports.html
+Disallow: /leon-hotel-demo/presentation.html
+Disallow: /leon-hotel-demo/qr.html
+Disallow: /leon-hotel-demo/report.html
+Disallow: /leon-hotel-demo/stats.html
+
+Sitemap: https://bowbosh22.github.io/leon-hotel-demo/sitemap.xml
