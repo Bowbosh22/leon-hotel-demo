@@ -540,3 +540,29 @@ body.home:not(.scrolled) .rate{opacity:0;transform:translateY(12px);pointer-even
 .trio,.trio.duo2{grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;width:min(100vw - 2.5rem,96rem);position:relative;left:50%;transform:translateX(-50%)}
 .trio img,.trio.duo2 img{aspect-ratio:1/1;max-height:30rem;height:auto}
 @media (max-width:40rem){.trio,.trio.duo2{grid-template-columns:1fr;width:100%;left:0;transform:none;gap:1rem}.trio img,.trio.duo2 img{aspect-ratio:4/3;max-height:none}}
+
+/* photos du quartier : formats d'origine, sans rognage (même hauteur, largeur selon la photo) */
+.trio,.trio.duo2{display:flex;gap:1.5rem;align-items:flex-start;width:min(100vw - 2.5rem,74rem)}
+.trio img,.trio.duo2 img{aspect-ratio:auto;max-height:none;height:auto;width:auto;min-width:0;flex:var(--r,.75) 1 0;object-fit:contain}
+@media (max-width:40rem){.trio,.trio.duo2{flex-direction:column;width:100%;gap:1rem}.trio img,.trio.duo2 img{width:100%;flex:none}}
+
+/* plan d'accès : carte Google Maps */
+.loc{padding:clamp(2.5rem,6vw,5rem) 0;border-top:1px solid rgba(255,255,255,.14)}
+.loc-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(1.5rem,4vw,4rem);align-items:center}
+.loc h2{margin:.4rem 0 1rem}
+.loc-txt p{margin:0 0 1rem}
+.loc-a{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem}
+.loc-l{color:inherit;text-decoration:underline;text-underline-offset:.25em;font-size:.9rem}
+.loc-map{position:relative;aspect-ratio:16/9;min-height:18rem;background:rgba(255,255,255,.06);overflow:hidden}
+.loc-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:52rem){.loc-in{grid-template-columns:1fr}.loc-map{aspect-ratio:4/3;min-height:16rem}}
+
+/* page Chambres : en-tête réduit pour voir tout de suite les chambres */
+.hero.small.compact .inner{padding-block:clamp(1.4rem,3vw,2.4rem)}
+.hero.small.compact h1{font-size:clamp(2rem,4.2vw,3.2rem);margin:.2rem 0 0}
+.sec.intro.compact{padding-block:clamp(1.2rem,2.6vw,2rem) 0}
+.sec.intro.compact .mono{display:none}
+.sec.intro.compact h2{font-size:clamp(1.3rem,2.4vw,1.9rem);margin:0 0 .4rem}
+.sec.intro.compact p{margin:0}
+.sec.intro.compact+.sec.ruled{border-top:0;padding-top:clamp(.8rem,2vw,1.5rem)}
+.sec.intro.compact+.sec.ruled .room:first-child{padding-top:.5rem}

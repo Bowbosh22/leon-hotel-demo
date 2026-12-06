@@ -120,6 +120,8 @@
 .sec.fullb{overflow-x:clip}
 /* photo unique avec flèches (liste des chambres) */
 .rooms .room{grid-template-columns:.8fr 1.2fr}
+.rooms .room.rev{grid-template-columns:1.2fr .8fr}
+@media(max-width:52rem){.rooms .room,.rooms .room.rev{grid-template-columns:1fr}}
 .rooms .room .duo.rs{display:block;position:relative}
 .rs .sl{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--soft)}
 .rs .sl a{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none}
@@ -149,3 +151,7 @@
 .cart.card{border:0;background:none;padding:0 0 0 clamp(1rem,3vw,2.4rem);border-left:1px solid var(--rule);border-radius:0}
 @media(max-width:52rem){.xgrid{grid-template-columns:1fr}.cart.card{border-left:0;border-top:1px solid var(--rule);padding:1.4rem 0 0}.wiz .xo{grid-template-columns:7rem 1fr;gap:1rem}.xo .xr{grid-column:1/-1;grid-template-columns:1fr auto;align-items:center;justify-items:start;text-align:left}}
 #reserver .wrap.bkw{max-width:84rem}
+
+/* évite le défilement horizontal pendant l'animation d'apparition */
+.rooms{overflow-x:clip}
+html,body{overflow-x:clip}
