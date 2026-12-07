@@ -26,7 +26,7 @@
 })();
 // Accueil : barre transparente sur la vidéo, pleine au défilement
 (function(){
-  if(!document.body.classList.contains('home'))return;
+  if(!document.body.classList.contains('home')&&!document.body.classList.contains('overhero'))return;
   var h=document.querySelector('header.site'),p=document.querySelector('.promo'),root=document.documentElement;
   function upd(){
     var ph=p?p.offsetHeight:0,y=window.pageYOffset||0;
