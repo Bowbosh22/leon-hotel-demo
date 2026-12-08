@@ -23,6 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&amp;family=Montserrat:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
 <script src="gate.js"></script>
 <link rel="stylesheet" href="style.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body class="home">
 <div class="promo">Maquette de démonstration réalisée par l'Atelier KPM · contenus et photos à valider avec l'hôtel</div>
@@ -129,6 +130,7 @@
       <form id="nl" novalidate>
         <label for="nl-nom"><span>Nom</span><input id="nl-nom" name="nom" placeholder="Votre nom" autocomplete="name" required></label>
         <label for="nl-mail"><span>E-mail</span><input id="nl-mail" name="email" type="email" placeholder="Votre e-mail" autocomplete="email" required></label>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGl4A0YPmJmsXXWW" data-language="fr" data-refresh-expired="auto" style="margin:.2rem 0 .4rem"></div>
         <button class="btn" type="submit">S'inscrire</button>
         <label class="check" for="nl-ok"><input id="nl-ok" type="checkbox" required> J'accepte de recevoir les actualités et offres du Léon Hotel. Désinscription possible à tout moment.</label>
         <p id="nl-msg" class="sent" hidden></p>
@@ -182,14 +184,14 @@ f.addEventListener('submit',function(e){e.preventDefault();
  if(!nom)return say('Indiquez votre nom.');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))return say('Indiquez une adresse e-mail valide.');
  if(!okc)return say('Cochez la case pour accepter de recevoir nos communications.');
+ var tok=(f.querySelector('[name="cf-turnstile-response"]')||{}).value||'';if(!tok)return say('Validez le contrôle anti-robot pour vous inscrire.');
  var lab=b.textContent;b.disabled=true;b.textContent='Envoi…';
  var ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=ctl&&setTimeout(function(){ctl.abort()},15000);
- fetch(SB+'/rest/v1/abonnes',{method:'POST',headers:{apikey:K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({nom:nom,email:mail,consentement:true,source:'site'}),signal:ctl?ctl.signal:undefined})
- .then(function(r){clearTimeout(tm);b.disabled=false;b.textContent=lab;
-  if(r.ok){f.reset();say('Merci '+nom+' ! Votre inscription est bien enregistrée.',true)}
-  else if(r.status===409){f.reset();say('Cette adresse est déjà inscrite. Merci !',true)}
-  else say("L'inscription n'a pas pu être enregistrée. Réessayez dans un instant.")},
-  function(){clearTimeout(tm);b.disabled=false;b.textContent=lab;say("Connexion impossible. Réessayez dans un instant.")});
+ fetch(SB+'/functions/v1/submit-form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'abonne',token:tok,data:{nom:nom,email:mail}}),signal:ctl?ctl.signal:undefined})
+ .then(function(r){clearTimeout(tm);return r.json().catch(function(){return null})},function(){clearTimeout(tm);return null})
+ .then(function(j){b.disabled=false;b.textContent=lab;
+  if(j&&j.ok){f.reset();say(j.already?'Cette adresse est déjà inscrite. Merci !':'Merci '+nom+' ! Votre inscription est bien enregistrée.',true)}
+  else say("L'inscription n'a pas pu être enregistrée. Réessayez dans un instant.")});
 });})();
 })();
 </script>

@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="rooms.css">
 <style>#fallback[hidden]{display:none!important}.wiz .canal{border:0;padding:0;margin:.2rem 0 0;display:flex;gap:.7rem;flex-wrap:wrap}.wiz .canal legend{font-size:.85rem;margin-bottom:.4rem;padding:0}.wiz .cn{display:flex!important;align-items:center;gap:.5rem;padding:.7rem 1rem;border:1px solid var(--rule);cursor:pointer}.wiz .cn input{width:1.1rem;height:1.1rem;accent-color:var(--ink)}.wiz .cn:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#f1f5fb}</style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body class="overhero">
 <div class="promo">Maquette de démonstration réalisée par l'Atelier KPM · contenus et photos à valider avec l'hôtel</div>
@@ -100,6 +101,7 @@
         <input type="text" id="b-site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         </div></div><aside class="card" aria-label="Récapitulatif"><h4>Votre récapitulatif</h4><dl class="recap" id="recap"></dl></aside></div>
         <p class="err" id="e3" role="alert" hidden></p>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGl4A0YPmJmsXXWW" data-language="fr" data-refresh-expired="auto" style="margin:.4rem 0 1rem"></div>
         <div class="nav"><button class="btn ghost" type="button" data-prev>Retour</button><button class="btn" type="submit" id="sendBtn">Réserver</button></div>
       </section>
       <section class="st done" data-st="5" aria-labelledby="h5" hidden>
@@ -250,10 +252,12 @@ else if(st===2){if(!room)return void err('e2','Choisissez une chambre pour conti
 else if(st===3){$('recap').innerHTML=recap();show(4)}});
 function canal(){var c=form.querySelector('input[name="canal"]:checked');return c?c.value:'whatsapp'}
 form.addEventListener('change',function(e){if(e.target.name==='canal'){$('mailOpt').textContent=canal()==='email'?'(obligatoire)':'(facultatif)';err('e3','')}});
+function tsTok(){var el=form.querySelector('[name="cf-turnstile-response"]');return el?el.value:''}
 function sendReq(rec){
   var ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=ctl&&setTimeout(function(){ctl.abort()},15000);
-  return fetch(SB_URL+'/rest/v1/reservations',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(rec),signal:ctl?ctl.signal:undefined})
-   .then(function(r){clearTimeout(tm);return r.ok},function(){clearTimeout(tm);return false});
+  return fetch(SB_URL+'/functions/v1/submit-form',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'reservation',token:tsTok(),data:rec}),signal:ctl?ctl.signal:undefined})
+   .then(function(r){clearTimeout(tm);return r.json().catch(function(){return null})},function(){clearTimeout(tm);return null})
+   .then(function(j){return j&&j.ok?j:false});
 }
 form.addEventListener('submit',function(e){e.preventDefault();var nom=$('b-nom').value.trim(),tel=$('b-tel').value.trim();if(!nom||!tel)return void err('e3','Indiquez votre nom et un numéro de téléphone ou WhatsApp.');
 var r=R(),n=nights(),mail=$('b-mail').value.trim(),sp=$('b-msg').value.trim(),cn=canal();
@@ -265,11 +269,12 @@ function ok(ref){
   $('recap2').innerHTML=recap();$('fallback').hidden=true;show(5);
 }
 if($('b-site').value){return void ok('RES-'+Math.random().toString(36).slice(2,8).toUpperCase())}
+if(!tsTok())return void err('e3','Validez le contrôle anti-robot pour envoyer votre demande.');
 var ref='RES-'+Date.now().toString(36).slice(-3).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
 btn.disabled=true;btn.textContent='Envoi en cours…';
-sendReq({id:ref,arrivee:arr.value,depart:dep.value,personnes:+pers.value,chambre:room,total_estime:tot(r),nom:nom,tel:tel,email:mail||null,canal:cn,message:((extras().length?'Options : '+extras().map(function(x){return x.n}).join(', ')+'. ':'')+(sp||''))||null,lang:'fr'}).then(function(sent){
+sendReq({arrivee:arr.value,depart:dep.value,personnes:+pers.value,chambre:room,total_estime:tot(r),nom:nom,tel:tel,email:mail||null,canal:cn,message:((extras().length?'Options : '+extras().map(function(x){return x.n}).join(', ')+'. ':'')+(sp||''))||null,lang:'fr'}).then(function(res){
   btn.disabled=false;btn.textContent=lab;
-  if(sent)ok(ref);else legacy();
+  if(res&&res.ok)ok(res.ref||ref);else legacy();
 });
 function legacy(){
 var Q={'standard':["la disponibilité d'une chambre Standard","les conditions d'annulation"],
