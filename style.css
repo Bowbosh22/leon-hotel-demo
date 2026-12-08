@@ -597,3 +597,5 @@ body.home:not(.scrolled) .rate{opacity:0;transform:translateY(12px);pointer-even
 .split.transfer{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);max-width:62rem;margin-inline:auto}
 .split.transfer .ph{aspect-ratio:3/2;max-height:15rem;border-radius:12px}
 @media(max-width:800px){.split.transfer{grid-template-columns:1fr}.split.transfer .ph{max-height:13rem}}
+.acces-map{max-width:none;width:100%;margin:1.8rem 0 0;max-height:none;aspect-ratio:21/9;border-radius:12px}
+@media(max-width:800px){.acces-map{aspect-ratio:4/3;min-height:14rem}}
