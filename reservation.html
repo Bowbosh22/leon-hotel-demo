@@ -22,7 +22,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&amp;family=Montserrat:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="rooms.css">
-<style>#fallback[hidden]{display:none!important}.wiz .canal{border:0;padding:0;margin:.2rem 0 0;display:flex;gap:.7rem;flex-wrap:wrap}.wiz .canal legend{font-size:.85rem;margin-bottom:.4rem;padding:0}.wiz .cn{display:flex!important;align-items:center;gap:.5rem;padding:.7rem 1rem;border:1px solid var(--rule);cursor:pointer}.wiz .cn input{width:1.1rem;height:1.1rem;accent-color:var(--ink)}.wiz .cn:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#f1f5fb}</style>
+<style>#fallback[hidden]{display:none!important}.wiz .canal{border:0;padding:0;margin:.2rem 0 0;display:flex;gap:.7rem;flex-wrap:wrap}.wiz .canal legend{font-size:.85rem;margin-bottom:.4rem;padding:0}.wiz .canal legend small{opacity:.7}.wiz .pay{margin-top:.6rem}.wiz .cn{display:flex!important;align-items:center;gap:.5rem;padding:.7rem 1rem;border:1px solid var(--rule);cursor:pointer}.wiz .cn input{width:1.1rem;height:1.1rem;accent-color:var(--ink)}.wiz .cn:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#f1f5fb}</style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body class="overhero">
@@ -95,6 +95,7 @@
         </div>
         <label for="b-mail" id="mailL">E-mail <small id="mailOpt">(facultatif)</small><input id="b-mail" type="email" autocomplete="email"></label>
         <fieldset class="canal"><legend>Où souhaitez-vous recevoir la confirmation ?</legend><label class="cn"><input type="radio" name="canal" value="whatsapp" checked><span>WhatsApp</span></label><label class="cn"><input type="radio" name="canal" value="email"><span>E-mail</span></label></fieldset>
+        <fieldset class="canal pay"><legend>Comment pensez-vous régler votre séjour ? <small>(pour préparer votre arrivée, aucun paiement en ligne)</small></legend><label class="cn"><input type="radio" name="pay" value="Espèces"><span>Espèces</span></label><label class="cn"><input type="radio" name="pay" value="Carte bancaire"><span>Carte bancaire</span></label><label class="cn"><input type="radio" name="pay" value="MTN Mobile Money"><span>MTN Mobile Money</span></label><label class="cn"><input type="radio" name="pay" value="Airtel Money"><span>Airtel Money</span></label><label class="cn"><input type="radio" name="pay" value="Virement bancaire"><span>Virement bancaire</span></label><label class="cn"><input type="radio" name="pay" value="À définir" checked><span>Je ne sais pas encore</span></label></fieldset>
         <label for="b-msg">Demande spécifique <small>(facultatif)</small><textarea id="b-msg" placeholder="Lit supplémentaire, arrivée tardive…"></textarea></label>
         <input type="text" id="b-site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         </div></div><aside class="card" aria-label="Récapitulatif"><h4>Votre récapitulatif</h4><dl class="recap" id="recap"></dl></aside></div>
@@ -234,6 +235,7 @@ if(!t.hasAttribute('data-next'))return;
 if(st===1){if(!arr.value||!dep.value)return void err('e1','Indiquez vos dates d\'arrivée et de départ.');if(new Date(arr.value)<today)return void err('e1','La date d\'arrivée est déjà passée.');if(nights()<1)return void err('e1','Le départ doit être après l\'arrivée.');if(!(+pers.value>=1))return void err('e1','Indiquez le nombre de personnes.');err('e1','');if(fromRoom&&room){xopts();show(3)}else{rooms();show(2)}}
 else if(st===2){if(!room)return void err('e2','Choisissez une chambre pour continuer.');err('e2','');xopts();show(3)}
 else if(st===3){$('recap').innerHTML=recap();show(4)}});
+function pay(){var c=form.querySelector('input[name="pay"]:checked');return c?c.value:'À définir'}
 function canal(){var c=form.querySelector('input[name="canal"]:checked');return c?c.value:'whatsapp'}
 form.addEventListener('change',function(e){if(e.target.name==='canal'){$('mailOpt').textContent=canal()==='email'?'(obligatoire)':'(facultatif)';err('e3','')}});
 function tsTok(){var el=form.querySelector('[name="cf-turnstile-response"]');return el?el.value:''}
@@ -256,7 +258,7 @@ if($('b-site').value){return void ok('RES-'+Math.random().toString(36).slice(2,8
 if(!tsTok())return void err('e3','Validez le contrôle anti-robot pour envoyer votre demande.');
 var ref='RES-'+Date.now().toString(36).slice(-3).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
 btn.disabled=true;btn.textContent='Envoi en cours…';
-sendReq({arrivee:arr.value,depart:dep.value,personnes:+pers.value,chambre:room,total_estime:tot(r),nom:nom,tel:tel,email:mail||null,canal:cn,message:((extras().length?'Options : '+extras().map(function(x){return x.n}).join(', ')+'. ':'')+(sp||''))||null,lang:'fr'}).then(function(res){
+sendReq({arrivee:arr.value,depart:dep.value,personnes:+pers.value,chambre:room,total_estime:tot(r),nom:nom,tel:tel,email:mail||null,canal:cn,message:('Paiement prévu : '+pay()+'. '+(extras().length?'Options : '+extras().map(function(x){return x.n}).join(', ')+'. ':'')+(sp||'')).trim(),lang:'fr'}).then(function(res){
   btn.disabled=false;btn.textContent=lab;
   if(res&&res.ok)ok(res.ref||ref);else legacy();
 });
@@ -266,7 +268,7 @@ var Q={'standard':["la disponibilité d'une chambre Standard"],
 'superieure':["la disponibilité d'une chambre Supérieure"],
 'f3':["la disponibilité de l'appartement F3"]};
 var L=["Bonjour, je souhaite réserver une chambre *"+r.n+"* au Léon Hotel.","","*Arrivée* : "+fr(arr.value),"*Départ* : "+fr(dep.value)+" ("+n+(n>1?" nuits":" nuit")+")","*Personnes* : "+pers.value,"*Tarif indicatif* : "+fmt(r.p)+" FCFA / nuit"+(extras().length?" + options ("+extras().map(function(x){return x.n}).join(', ')+")":"")+", soit "+fmt(tot(r))+" FCFA pour le séjour"];
-if(sp)L.push("*Demande spécifique* : "+sp);
+L.push("*Paiement prévu* : "+pay());if(sp)L.push("*Demande spécifique* : "+sp);
 L.push("","Pouvez-vous me confirmer :");(Q[r.id]||[]).forEach(function(x){L.push("- "+x)});L.push("- le tarif définitif");
 L.push("","*Nom* : "+nom,"*Téléphone* : "+tel);if(mail)L.push("*E-mail* : "+mail);L.push("","Merci d'avance.");
 var txt=L.join("\n"),url='https://wa.me/'+WA+'?text='+encodeURIComponent(txt);
