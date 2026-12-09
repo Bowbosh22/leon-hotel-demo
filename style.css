@@ -617,3 +617,14 @@ body.home:not(.scrolled) .rate{opacity:0;transform:translateY(12px);pointer-even
 .ctc dl.info{margin-top:1rem}
 .ctc .other{margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid var(--rule,rgba(0,0,0,.15))}
 .ctc .other h3{font-size:1.3rem;margin:.3rem 0 .4rem}
+
+/* Rappel réservation */
+.resume{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;max-width:44rem;margin:0 auto 1.6rem;padding:1rem 1.2rem;border:1px solid var(--ink);background:#fff}
+.resume p{margin:0;display:grid;gap:.2rem}.resume p span{font-size:.9rem;opacity:.8}
+.resume .ra{display:flex;gap:.6rem}
+.relance{position:fixed;left:50%;bottom:1.1rem;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:1rem;max-width:min(36rem,calc(100% - 1.5rem));padding:.85rem 1rem;background:#fff;color:var(--ink);border:1px solid var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.relance p{margin:0;display:grid;gap:.15rem;font-size:.92rem}.relance p span{font-size:.82rem;opacity:.8}
+.relance button{background:none;border:0;font-size:1rem;cursor:pointer;color:inherit;padding:.3rem}
+@media(max-width:40rem){.relance{bottom:5.5rem}}
+.relance,.resume{border-radius:14px}
+.relance .btn,.resume .btn{border-radius:10px}

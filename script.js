@@ -49,3 +49,17 @@
     }
   }
 })();
+
+/* Rappel : réservation commencée */
+(function(){
+ try{
+  if(/reservation\.html/.test(location.pathname))return;
+  var d=JSON.parse(localStorage.getItem('leon_resa_draft')||'null');
+  if(!d||!d.a||!d.d||Date.now()-d.t>7*864e5)return;
+  var f=function(v){return new Date(v+'T00:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'})};
+  var n=document.createElement('div');n.className='relance';n.setAttribute('role','status');
+  n.innerHTML='<p><strong>Votre réservation vous attend</strong><span>'+f(d.a)+' → '+f(d.d)+'</span></p><a class="btn sm" href="reservation.html?reprendre=1">Reprendre</a><button type="button" aria-label="Fermer">✕</button>';
+  n.querySelector('button').addEventListener('click',function(){n.remove()});
+  document.body.appendChild(n);
+ }catch(e){}
+})();
