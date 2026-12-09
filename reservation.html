@@ -250,17 +250,19 @@ var r=R(),n=nights(),mail=$('b-mail').value.trim(),sp=$('b-msg').value.trim(),cn
 if(cn==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))return void err('e3','Indiquez une adresse e-mail valide pour recevoir la confirmation par e-mail.');
 err('e3','');
 var btn=$('sendBtn'),lab=btn.textContent;
-function ok(ref){
-  $('doneTxt').textContent='Merci '+nom+'. Votre demande '+ref+' a bien été reçue. La réception vérifie les disponibilités puis vous confirme '+(cn==='email'?'par e-mail à '+mail:'sur WhatsApp au '+tel)+'. Conservez cette référence : '+ref+'.';
+function ok(ref,dup){
+  $('doneTxt').textContent=dup?('Merci '+nom+'. Une demande identique est déjà enregistrée sous la référence '+ref+' : inutile de la renvoyer. La réception vous confirme '+(cn==='email'?'par e-mail à '+mail:'sur WhatsApp au '+tel)+'. Pour une autre chambre ou d\'autres dates, faites une nouvelle demande, ou écrivez-nous sur WhatsApp.'):'Merci '+nom+'. Votre demande '+ref+' a bien été reçue. La réception vérifie les disponibilités puis vous confirme '+(cn==='email'?'par e-mail à '+mail:'sur WhatsApp au '+tel)+'. Conservez cette référence : '+ref+'.';
+  if(dup&&$('h5'))$('h5').textContent='Votre demande est déjà enregistrée';
   clr();$('recap2').innerHTML=recap();$('fallback').hidden=true;show(5);
 }
 if($('b-site').value){return void ok('RES-'+Math.random().toString(36).slice(2,8).toUpperCase())}
 if(!tsTok())return void err('e3','Validez le contrôle anti-robot pour envoyer votre demande.');
 var ref='RES-'+Date.now().toString(36).slice(-3).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase();
+var sig=[(tel.replace(/\D/g,'')).slice(-9),arr.value,dep.value,room].join('|');try{var pv=JSON.parse(localStorage.getItem('leon_dup_v1')||'null');if(pv&&pv.sig===sig&&Date.now()-pv.t<900000)return void ok(pv.ref,true)}catch(x){}
 btn.disabled=true;btn.textContent='Envoi en cours…';
 sendReq({arrivee:arr.value,depart:dep.value,personnes:+pers.value,chambre:room,total_estime:tot(r),nom:nom,tel:tel,email:mail||null,canal:cn,message:('Paiement prévu : '+pay()+'. '+(extras().length?'Options : '+extras().map(function(x){return x.n}).join(', ')+'. ':'')+(sp||'')).trim(),lang:'fr'}).then(function(res){
   btn.disabled=false;btn.textContent=lab;
-  if(res&&res.ok)ok(res.ref||ref);else legacy();
+  if(res&&res.ok){var rf=res.ref||ref;try{localStorage.setItem('leon_dup_v1',JSON.stringify({sig:sig,ref:rf,t:Date.now()}))}catch(x){}ok(rf,!!res.duplicate)}else legacy();
 });
 function legacy(){
 var Q={'standard':["la disponibilité d'une chambre Standard"],
