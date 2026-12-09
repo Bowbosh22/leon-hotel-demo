@@ -85,7 +85,6 @@
         <h3 id="h3" tabindex="-1">Personnalisez votre séjour</h3>
         <p class="sub" id="sub3"></p>
         <div class="xgrid"><div class="xopts" id="xopts"></div><aside class="card cart" id="cart" aria-label="Récapitulatif de votre séjour"></aside></div>
-        <p class="note-s">Les tarifs des options sont indicatifs et <span class="tbc">à confirmer avec l'hôtel</span>.</p>
         <div class="nav"><button class="btn ghost" type="button" data-prev>Retour</button><button class="btn" type="button" data-next>Continuer</button></div>
       </section>
       <section class="st" data-st="4" aria-labelledby="h4" hidden>
@@ -165,7 +164,7 @@ dialog.rph img{max-height:72vh}.rph-nav{display:flex;align-items:center;justify-
 (function(){
 var WA='242068375200',MAIL='contact@leon-hotel-brazzaville.com';
 var SB_URL='https://eodpoyyxnlpizoidbhax.supabase.co',SB_KEY='sb_publishable_BxaPcc28yuaHRkW72mw0yA_0iLopb_r';
-var BF=12500,XO=[{id:'bf',img:'option-petit-dejeuner.jpg',n:'Petit-déjeuner',d:'12 500 FCFA par nuit, pour 2 personnes',p:12500,night:true},{id:'tr',img:'option-transfert.jpg',n:'Transfert Beach – aéroport',d:'Tarif indicatif, à confirmer',p:10000},{id:'veh',img:'option-vehicule.jpg',n:'Location de véhicule Jetour T2',d:'Tarif indicatif, à confirmer',p:100000},{id:'bat',img:'option-bateau.jpg',n:'Affrètement de bateau vers Kinshasa',d:'Tarif indicatif, à confirmer',p:130000}],sel={},fromRoom=false,ROOMS=[{id:'standard',n:'Standard',p:85000},{id:'excellence',n:'Excellence',p:100000},{id:'superieure',n:'Supérieure',p:130000},{id:'f3',n:'Appartement F3',p:150000}];
+var BF=12500,XO=[{id:'bf',img:'option-petit-dejeuner.jpg',n:'Petit-déjeuner',d:'12 500 FCFA par nuit, pour 2 personnes',p:12500,night:true},{id:'tr',img:'option-transfert.jpg',n:'Transfert Beach – aéroport',d:'',p:10000},{id:'veh',img:'option-vehicule.jpg',n:'Location de véhicule Jetour T2',d:'',p:100000},{id:'bat',img:'option-bateau.jpg',n:'Affrètement de bateau vers Kinshasa',d:'',p:130000}],sel={},fromRoom=false,ROOMS=[{id:'standard',n:'Standard',p:85000},{id:'excellence',n:'Excellence',p:100000},{id:'superieure',n:'Supérieure',p:130000},{id:'f3',n:'Appartement F3',p:150000}];
 var $=function(i){return document.getElementById(i)};var DK='leon_resa_draft';
 function sv(){try{var a=$('b-arr'),d=$('b-dep');if(!a||!a.value||!d||!d.value)return;localStorage.setItem(DK,JSON.stringify({a:a.value,d:d.value,p:$('b-pers').value,r:room,s:sel,st:Math.min(st,3),t:Date.now()}))}catch(e){}}
 function clr(){try{localStorage.removeItem(DK)}catch(e){}}
@@ -263,10 +262,10 @@ sendReq({arrivee:arr.value,depart:dep.value,personnes:+pers.value,chambre:room,t
   if(res&&res.ok)ok(res.ref||ref);else legacy();
 });
 function legacy(){
-var Q={'standard':["la disponibilité d'une chambre Standard","les conditions d'annulation"],
-'excellence':["la disponibilité d'une chambre Excellence avec coin salon et bureau","les conditions d'annulation"],
-'superieure':["la disponibilité d'une chambre Supérieure","les conditions d'annulation"],
-'f3':["la disponibilité de l'appartement F3","les conditions d'annulation"]};
+var Q={'standard':["la disponibilité d'une chambre Standard"],
+'excellence':["la disponibilité d'une chambre Excellence avec coin salon et bureau"],
+'superieure':["la disponibilité d'une chambre Supérieure"],
+'f3':["la disponibilité de l'appartement F3"]};
 var L=["Bonjour, je souhaite réserver une chambre *"+r.n+"* au Léon Hotel.","","*Arrivée* : "+fr(arr.value),"*Départ* : "+fr(dep.value)+" ("+n+(n>1?" nuits":" nuit")+")","*Personnes* : "+pers.value,"*Tarif indicatif* : "+fmt(r.p)+" FCFA / nuit"+(extras().length?" + options ("+extras().map(function(x){return x.n}).join(', ')+")":"")+", soit "+fmt(tot(r))+" FCFA pour le séjour"];
 if(sp)L.push("*Demande spécifique* : "+sp);
 L.push("","Pouvez-vous me confirmer :");(Q[r.id]||[]).forEach(function(x){L.push("- "+x)});L.push("- le tarif définitif");
