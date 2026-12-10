@@ -644,3 +644,17 @@ body.home:not(.scrolled) .rate{opacity:0;transform:translateY(12px);pointer-even
 /* Invitation à laisser un avis */
 .avis-stars{font-size:1.5rem;letter-spacing:.35em;color:#d9b45a;margin:0 0 .6rem}
 .avis-cta .btn{margin-top:.4rem}
+
+/* Page confidentialité / mentions légales */
+.legalpg{padding-top:clamp(2.5rem,6vw,4rem)}
+.legalpg .wrap{max-width:46rem}
+.legalpg .lg-h{font-size:clamp(1.5rem,3.4vw,2.1rem);margin:0 0 .4rem}
+.legalpg .lg-up{opacity:.7;font-size:.9rem;margin:0 0 2rem}
+.legalpg h2{font-size:clamp(1.15rem,2.2vw,1.5rem);margin:2.2rem 0 .7rem}
+.legalpg p,.legalpg li{line-height:1.7}
+.legalpg ul{padding-left:1.2rem;margin:.4rem 0 1rem}
+.legalpg li{margin:.35rem 0}
+.legalpg a{text-decoration:underline;text-underline-offset:2px}
+.legalpg .lg-note{margin-top:2.2rem;opacity:.7;font-size:.9rem}
+.consent-note{font-size:.8rem;opacity:.75;line-height:1.5;margin:.8rem 0 0}
+.consent-note a{text-decoration:underline;text-underline-offset:2px}
