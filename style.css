@@ -658,3 +658,5 @@ body.home:not(.scrolled) .rate{opacity:0;transform:translateY(12px);pointer-even
 .legalpg .lg-note{margin-top:2.2rem;opacity:.7;font-size:.9rem}
 .consent-note{font-size:.8rem;opacity:.75;line-height:1.5;margin:.8rem 0 0}
 .consent-note a{text-decoration:underline;text-underline-offset:2px}
+
+.facts>div:last-child:nth-child(odd){grid-column:1/-1}
