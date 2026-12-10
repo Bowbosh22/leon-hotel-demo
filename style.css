@@ -640,3 +640,7 @@ body.home:not(.scrolled) .rate{opacity:0;transform:translateY(12px);pointer-even
 .other .oh-tx .mono{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:#c9b27a}
 .other .oh-tx .btn{margin-top:.4rem;color:#fff;border-color:rgba(255,255,255,.5)}
 @media(max-width:640px){.other .oh{grid-template-columns:1fr}}
+
+/* Invitation à laisser un avis */
+.avis-stars{font-size:1.5rem;letter-spacing:.35em;color:#d9b45a;margin:0 0 .6rem}
+.avis-cta .btn{margin-top:.4rem}
